@@ -19,4 +19,5 @@ COPY --from=build-gem /build/ipmap.gem /ipmap.gem
 COPY logstash.yml /usr/share/logstash/config/logstash.yml
 
 USER root
+RUN printf '\nlogger.jsonlines.name = logstash.codecs.jsonlines\nlogger.jsonlines.level = warn\n' >> /usr/share/logstash/config/log4j2.properties
 RUN /usr/share/logstash/bin/logstash-plugin install /ipmap.gem
